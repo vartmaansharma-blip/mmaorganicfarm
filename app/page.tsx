@@ -1,5 +1,6 @@
 import { FARM_PHONE, FARM_PHONE_LINK, farmWhatsApp } from "@/lib/farm-contact";
 import { readProductCatalogue } from "@/lib/product-prices-server";
+import { siteUrl } from "@/lib/site-url";
 import Image from "next/image";
 import { referralsEnabled } from "@/lib/referrals";
 import { ReferralBadge } from "@/app/components/referral-badge";
@@ -65,8 +66,6 @@ const officialPoints = [
     copy: "See the schedule and total clearly before you continue.",
   },
 ];
-
-const siteUrl = "https://mmaorganicfarm.vercel.app";
 
 const structuredData = (milkPrice: number) => ({
   "@context": "https://schema.org",

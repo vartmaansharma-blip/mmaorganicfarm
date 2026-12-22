@@ -4,6 +4,7 @@ import { NavigationMenu } from "@/app/components/navigation-menu";
 import { formatCheckoutAmount } from "@/lib/checkout-display";
 import { normalizeReferralCode, readReferralWorkspace, referralsEnabled } from "@/lib/referrals";
 import { createClient } from "@/lib/supabase/server";
+import { siteUrl } from "@/lib/site-url";
 import { CustomerNotificationBell } from "../notifications/notification-bell";
 import account from "../account.module.css";
 import { claimReferralCode, createReferralCode } from "./actions";
@@ -24,7 +25,7 @@ export default async function ReferralsPage({ searchParams }: {
   const workspace = user ? await readReferralWorkspace(client) : null;
   const enabled = workspace?.enabled ?? await referralsEnabled();
   const inviteUrl = workspace?.code
-    ? new URL(`/account/referrals?code=${workspace.code}`, process.env.NEXT_PUBLIC_SITE_URL || "https://mmaorganicfarm.vercel.app").href
+    ? new URL(`/account/referrals?code=${workspace.code}`, siteUrl).href
     : "";
 
   return <main className={account.page}>

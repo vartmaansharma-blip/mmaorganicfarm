@@ -30,7 +30,7 @@ export function PublicInformationLayout({
     <div className={styles.page}>
       <header className={styles.header}>
         <Link className={`${styles.brand} customer-header-brand`} aria-label="M'ma Organic Farm" href="/">
-          <Image src="/mma-logo.png" alt="" aria-hidden="true" width={52} height={52} />
+          <Image src="/mma-logo.png" alt="" aria-hidden="true" width={62} height={52} />
           <span>M&apos;ma Organic Farm</span>
         </Link>
         <div className="customer-header-actions">
