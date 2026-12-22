@@ -1,10 +1,12 @@
 import { readProductCatalogue } from "@/lib/product-prices-server";
 import { ProductPricingProvider } from "./components/product-pricing";
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import localFont from "next/font/local";
 import "./globals.css";
 import {ShopProvider} from "./shop/shop-state";
 import {nextDeliveryDateInIndia} from "@/lib/delivery-calendar";
+import {siteUrl} from "@/lib/site-url";
 
 const editorial = localFont({
   src: "../public/fonts/Fraunces-Variable.woff2",
@@ -19,10 +21,9 @@ const interfaceFont = localFont({
   weight: "300 700",
 });
 
-const siteUrl = "https://mmaorganicfarm.vercel.app";
 const siteTitle = "M'ma Organic Farm | Fresh Farm Milk Delivery in Jamshedpur";
 const siteDescription =
-  "Order fresh farm milk in Jamshedpur from M'ma Organic Farm. glass bottle delivery, 20 years operating, 500+ families served, and 1,000 L+ daily production.";
+  "Order fresh farm milk in Jamshedpur from M'ma Organic Farm. Glass bottle delivery, 20 years operating, 500+ families served, and 1,000 L+ daily production.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -72,6 +73,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  await connection();
   const catalogue = await readProductCatalogue();
   return (
     <html className={`light ${editorial.variable} ${interfaceFont.variable}`} data-theme="light" data-scroll-behavior="smooth" lang="en" suppressHydrationWarning>

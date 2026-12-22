@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/site-url";
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
-      allow: ["/", "/pricing", "/shipping", "/contact", "/terms", "/privacy", "/cancellation-refunds"],
-      disallow: ["/account", "/calendar", "/farm", "/order"],
+      allow: ["/", "/pricing", "/shop", "/shipping", "/contact", "/terms", "/privacy", "/cancellation-refunds"],
+      disallow: ["/account", "/api", "/auth", "/calendar", "/checkout", "/farm", "/order", "/sign-in"],
     },
-    sitemap: "https://mmaorganicfarm.vercel.app/sitemap.xml",
+    sitemap: `${siteUrl}/sitemap.xml`,
   };
 }

@@ -1,4 +1,5 @@
 import { PageNavigationControls } from "@/app/components/page-navigation-controls";
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import styles from "./public-information.module.css";
@@ -29,7 +30,7 @@ export function PublicInformationLayout({
     <div className={styles.page}>
       <header className={styles.header}>
         <Link className={`${styles.brand} customer-header-brand`} aria-label="M'ma Organic Farm" href="/">
-          <img src="/mma-logo.png" alt="" aria-hidden="true" />
+          <Image src="/mma-logo.png" alt="" aria-hidden="true" width={52} height={52} />
           <span>M&apos;ma Organic Farm</span>
         </Link>
         <div className="customer-header-actions">
