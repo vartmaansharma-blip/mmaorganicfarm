@@ -1,0 +1,354 @@
+.planner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
+  gap: clamp(20px, 3vw, 36px);
+  margin-top: clamp(36px, 5vw, 60px);
+  padding: clamp(24px, 3.5vw, 44px);
+  border: 1px solid var(--hero-line);
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--hero-surface);
+  box-shadow: var(--color-card-shadow);
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.header {
+  max-width: 52ch;
+}
+
+.kicker {
+  margin: 0 0 8px;
+  color: var(--hero-accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.header h3 {
+  margin: 0;
+  color: var(--hero-ink);
+  font-family: var(--font-editorial);
+  font-size: clamp(26px, 2.8vw, 36px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.subcopy {
+  margin: 10px 0 0;
+  color: var(--hero-muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.label {
+  color: var(--hero-ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.presetButton {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--hero-line);
+  border-radius: 999px;
+  color: var(--hero-ink);
+  background: var(--hero-paper);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 140ms ease;
+}
+
+.presetButton:hover {
+  background: var(--color-surface-hover);
+}
+
+.presetButton[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+  background: var(--color-accent);
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.dayButton {
+  min-height: 48px;
+  border: 1px solid var(--hero-line);
+  border-radius: 12px;
+  color: var(--hero-ink);
+  background: var(--hero-paper);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 140ms ease;
+}
+
+.dayButton:hover {
+  background: var(--color-surface-hover);
+}
+
+.dayButton[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+  background: var(--color-accent);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.stepper {
+  display: inline-grid;
+  grid-template-columns: 44px minmax(52px, auto) 44px;
+  align-items: center;
+  border: 1px solid var(--hero-line);
+  border-radius: 999px;
+  background: var(--hero-paper);
+  overflow: hidden;
+}
+
+.stepper button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  color: var(--hero-ink);
+  background: transparent;
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.stepper button:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+}
+
+.stepper button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.stepper output {
+  text-align: center;
+  color: var(--hero-ink);
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.bottleToggle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.bottleToggle button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-height: 48px;
+  padding: 8px 14px;
+  border: 1px solid var(--hero-line);
+  border-radius: 12px;
+  color: var(--hero-ink);
+  background: var(--hero-paper);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.bottleToggle button span {
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.82;
+  font-variant-numeric: tabular-nums;
+}
+
+.bottleToggle button[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+  background: var(--color-accent);
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: clamp(20px, 2.8vw, 30px);
+  border-radius: var(--radius);
+  color: var(--color-on-botanical);
+  background: var(--color-section-botanical);
+}
+
+.summaryTop {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.summaryLabel {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-on-botanical-muted);
+}
+
+.total {
+  font-family: var(--font-editorial);
+  font-size: clamp(38px, 4.4vw, 54px);
+  font-weight: 400;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.summaryNote {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--color-on-botanical-muted);
+}
+
+.breakdown {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 16px 0;
+  border-block: 1px solid hsl(var(--secondary-foreground) / 0.16);
+}
+
+.breakdown div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.breakdown dt {
+  font-size: 14px;
+  color: var(--color-on-botanical-muted);
+}
+
+.breakdown dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.disclaimer {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-on-botanical-muted);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 20px;
+  border-radius: 999px;
+  color: var(--hero-on-yellow);
+  background: var(--hero-yellow);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 140ms ease, background-color 160ms ease;
+}
+
+.cta:hover {
+  background: var(--hero-yellow-hover);
+  transform: translateY(-1px);
+}
+
+.secondaryLink {
+  align-self: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-on-botanical);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.planner button:focus-visible,
+.planner a:focus-visible {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: 3px;
+}
+
+.summary a:focus-visible {
+  outline-color: var(--color-on-botanical);
+}
+
+@media (max-width: 960px) {
+  .planner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .days {
+    gap: 5px;
+  }
+
+  .dayButton {
+    min-height: 44px;
+    font-size: 13px;
+    border-radius: 10px;
+  }
+
+  .bottleToggle {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .presetButton,
+  .dayButton,
+  .stepper button,
+  .bottleToggle button,
+  .cta {
+    transition: none;
+    transform: none;
+  }
+}

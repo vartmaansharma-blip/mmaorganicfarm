@@ -1,11 +1,14 @@
 import { FARM_PHONE, FARM_PHONE_LINK, farmWhatsApp } from "@/lib/farm-contact";
 import { readProductCatalogue } from "@/lib/product-prices-server";
+import { SHOP_PRODUCTS } from "@/lib/shop-products";
 import Image from "next/image";
+import Link from "next/link";
 import { referralsEnabled } from "@/lib/referrals";
 import { ReferralBadge } from "@/app/components/referral-badge";
 import { LandingConversionTracking } from "@/app/components/landing-conversion-tracking";
 import { CapsuleNavigation } from "@/app/components/capsule-navigation";
 import { RisingGlassHero } from "@/app/components/rising-glass-hero";
+import { RoutinePlanner } from "@/app/components/routine-planner";
 import landingStyles from "./landing.module.css";
 
 const orderPath = "/shop";
@@ -60,6 +63,29 @@ const officialPoints = [
   {
     label: "Review your plan",
     copy: "See the schedule and total clearly before you continue.",
+  },
+];
+
+const landingFaqs = [
+  {
+    question: "Can I order just once before starting a monthly routine?",
+    answer:
+      "Yes. In the shop you can choose One-time for a single delivery of milk, paneer, or ghee, or switch to Scheduled to build a prepaid calendar month with no automatic renewal.",
+  },
+  {
+    question: "How does the glass bottle option work?",
+    answer:
+      "You can select bottle return for the standard litre rate, or choose new glass bottles at checkout. The exact per-litre bottle price is shown before you pay.",
+  },
+  {
+    question: "What if I need to change or skip a delivery day?",
+    answer:
+      "Contact the farm before preparation begins so changes can be reviewed against your order status. Existing milk-credit plans carry full skipped days forward to the end of the plan.",
+  },
+  {
+    question: "Which areas do you deliver to?",
+    answer:
+      "We serve eligible homes in Jamshedpur, Jharkhand. You enter your address during ordering so the farm can confirm availability before accepting payment.",
   },
 ];
 
@@ -205,41 +231,103 @@ export default async function Home() {
               </a>
             </div>
           </div>
+
+          <RoutinePlanner milkPrice={prices.milk} bottlePrice={prices.bottle} />
+        </section>
+
+        <section className={`${landingStyles.counterSection} section`} id="counter" aria-labelledby="landing-counter-title">
+          <div className={landingStyles.counterHeading}>
+            <div>
+              <p className="eyebrow">From our counter</p>
+              <h2 id="landing-counter-title">
+                Milk, paneer &amp; ghee.
+                <br />
+                One farm delivery.
+              </h2>
+            </div>
+            <Link className={landingStyles.counterAll} href="/shop" prefetch={false}>
+              Explore the shop <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+
+          <div className={landingStyles.counterGrid}>
+            {SHOP_PRODUCTS.map((product) => (
+              <Link
+                key={product.id}
+                href={`/shop/${product.id}`}
+                prefetch={false}
+                className={landingStyles.counterCard}
+              >
+                <div className={landingStyles.counterMedia}>
+                  <Image
+                    src={product.image}
+                    alt={product.alt}
+                    width={800}
+                    height={1000}
+                    sizes="(max-width: 720px) calc(100vw - 40px), 30vw"
+                  />
+                </div>
+                <div className={landingStyles.counterBody}>
+                  <div className={landingStyles.counterTitleRow}>
+                    <h3>{product.name}</h3>
+                    <span className={landingStyles.counterPrice}>
+                      ₹{prices[product.id]} <small>/ {product.unit}</small>
+                    </span>
+                  </div>
+                  <p>{product.description}</p>
+                  <span className={landingStyles.counterAction}>
+                    Choose &amp; schedule <span aria-hidden="true">→</span>
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
         </section>
 
         <section className="about-section section" id="about">
-          <div className="glass-story">
-            <p className="eyebrow">Why M&apos;ma</p>
-            <h2>
-              20 years of farm dairy.
-              <br />
-              Trusted every morning.
-            </h2>
-            <p>
-              M&apos;ma Organic Farm is for families who do not want milk to feel
-              anonymous. For two decades, the farm has focused on health-minded
-              dairy, careful handling and fresh milk delivery for Jamshedpur
-              homes.
-            </p>
-            <p>
-              The farm serves more than 500 families and produces over 1,000 L
-              of milk each day. Speak directly with the farm team about your delivery,
-              the milk and the bottle arrangement before starting your plan.
-            </p>
-            <div className="story-metrics">
-              <div>
-                <strong>20 yrs</strong>
-                <span>farm operation</span>
-              </div>
-              <div>
-                <strong>500+</strong>
-                <span>families served</span>
-              </div>
-              <div>
-                <strong>1,000 L+</strong>
-                <span>daily milk production</span>
+          <div className={`glass-story ${landingStyles.storySplit}`}>
+            <div className={landingStyles.storyCopy}>
+              <p className="eyebrow">Why M&apos;ma</p>
+              <h2>
+                20 years of farm dairy.
+                <br />
+                Trusted every morning.
+              </h2>
+              <p>
+                M&apos;ma Organic Farm is for families who do not want milk to feel
+                anonymous. For two decades, the farm has focused on health-minded
+                dairy, careful handling and fresh milk delivery for Jamshedpur
+                homes.
+              </p>
+              <p>
+                The farm serves more than 500 families and produces over 1,000 L
+                of milk each day. Speak directly with the farm team about your delivery,
+                the milk and the bottle arrangement before starting your plan.
+              </p>
+              <div className="story-metrics">
+                <div>
+                  <strong>20 yrs</strong>
+                  <span>farm operation</span>
+                </div>
+                <div>
+                  <strong>500+</strong>
+                  <span>families served</span>
+                </div>
+                <div>
+                  <strong>1,000 L+</strong>
+                  <span>daily milk production</span>
+                </div>
               </div>
             </div>
+            <figure className={landingStyles.storyPhoto}>
+              <Image
+                src="/shop/farm-basket-olive.webp"
+                alt="A woven basket holding M'ma milk, a 500 g ghee jar and a wrapped 500 g paneer pack"
+                width={900}
+                height={1125}
+                sizes="(max-width: 900px) calc(100vw - 40px), 38vw"
+              />
+            </figure>
           </div>
         </section>
 
@@ -257,9 +345,12 @@ export default async function Home() {
             </p>
           </div>
 
-          <div className="official-grid">
-            {officialPoints.map((item) => (
+          <div className={`official-grid ${landingStyles.stepsRail}`}>
+            {officialPoints.map((item, index) => (
               <article key={item.label}>
+                <span className={landingStyles.stepBadge} aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
                 <h3>{item.label}</h3>
                 <p>{item.copy}</p>
               </article>
@@ -287,6 +378,30 @@ export default async function Home() {
               <Image src="/farm/milking-station.webp" alt="Visitors viewing the farm milking station" width={1032} height={774} sizes="(max-width: 720px) calc(100vw - 40px), 40vw" />
               <figcaption>The farm in view</figcaption>
             </figure>
+          </div>
+        </section>
+
+        <section className={`${landingStyles.faqSection} section`} aria-labelledby="landing-faq-title">
+          <div className={landingStyles.faqLayout}>
+            <div className={landingStyles.faqIntro}>
+              <p className="eyebrow">Good to know</p>
+              <h2 id="landing-faq-title">
+                Questions before
+                <br />
+                your first morning.
+              </h2>
+              <p>
+                Clear answers about bottles, schedules, and delivery across Jamshedpur.
+              </p>
+            </div>
+            <div className={landingStyles.faqList}>
+              {landingFaqs.map((faq) => (
+                <details key={faq.question} className={landingStyles.faqItem}>
+                  <summary>{faq.question}</summary>
+                  <p>{faq.answer}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
 

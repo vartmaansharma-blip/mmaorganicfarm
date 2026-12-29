@@ -77,6 +77,7 @@ export default async function ShopPage() {
                 <p>
                   ₹{prices[p.id]} / {p.unit}
                 </p>
+                <p className={styles.productCopy}>{p.description}</p>
               </div>
               <span aria-hidden="true">↗</span>
             </Link>

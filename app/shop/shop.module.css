@@ -242,6 +242,22 @@
 }
 .productCard {
   display: block;
+  transition: transform 200ms ease;
+}
+.productCard:hover {
+  transform: translateY(-3px);
+}
+.productCopy {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+@media (prefers-reduced-motion: reduce) {
+  .productCard {
+    transition: none;
+    transform: none;
+  }
 }
 .productCard img {
   width: 100%;
