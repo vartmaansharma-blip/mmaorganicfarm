@@ -45,7 +45,7 @@ export default async function ShopPage() {
     ],
   };
   return (
-    <main>
+    <main id="shop-main">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

@@ -1,0 +1,14 @@
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.primary {
+  composes: primary from "./components/customer-ui.module.css";
+}
+
+.secondary {
+  composes: secondary from "./components/customer-ui.module.css";
+}

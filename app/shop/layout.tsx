@@ -19,6 +19,9 @@ export default async function ShopLayout({
     : null;
   return (
     <div className={styles.page}>
+      <a className="skip-link" href="#shop-main">
+        Skip to content
+      </a>
       <ShopPricingProvider firstPlanStart={firstPlanStart}>
         <CapsuleNavigation shopPage />
         <OrderMode />

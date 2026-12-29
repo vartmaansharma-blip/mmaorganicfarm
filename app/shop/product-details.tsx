@@ -172,7 +172,7 @@ function OneTimeProductDetails({ id }: { id: ShopProductId }) {
     setCartOpen(true);
   }
   return (
-    <main className={styles.productPage}>
+    <main className={styles.productPage} id="shop-main">
       <Link className={styles.back} href="/shop">
         ← Back to the counter
       </Link>

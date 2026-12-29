@@ -1,4 +1,5 @@
 import { PageNavigationControls } from "@/app/components/page-navigation-controls";
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import styles from "./public-information.module.css";
@@ -27,9 +28,12 @@ export function PublicInformationLayout({
 }: PublicInformationLayoutProps) {
   return (
     <div className={styles.page}>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
       <header className={styles.header}>
         <Link className={`${styles.brand} customer-header-brand`} aria-label="M'ma Organic Farm" href="/">
-          <img src="/mma-logo.png" alt="" aria-hidden="true" width={66} height={56} />
+          <Image src="/mma-logo.png" alt="" aria-hidden="true" width={66} height={56} />
           <span>M&apos;ma Organic Farm</span>
         </Link>
         <div className="customer-header-actions">
@@ -40,7 +44,7 @@ export function PublicInformationLayout({
         </div>
       </header>
 
-      <main className={styles.main}>
+      <main className={styles.main} id="main">
         <section className={styles.hero}>
           <p className={styles.eyebrow}>{eyebrow}</p>
           <h1>{title}</h1>
