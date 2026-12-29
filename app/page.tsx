@@ -72,16 +72,24 @@ const structuredData = (milkPrice: number) => ({
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      name: "M'ma Organic Farm",
+      url: siteUrl,
+      inLanguage: "en-IN",
+    },
+    {
       "@type": "LocalBusiness",
       "@id": `${siteUrl}/#business`,
       name: "M'ma Organic Farm",
       url: siteUrl,
       telephone: FARM_PHONE,
-      image: `${siteUrl}/hero-milk.png`,
+      image: `${siteUrl}/og-milk.jpg`,
       priceRange: `₹${milkPrice} per litre`,
       address: {
         "@type": "PostalAddress",
         addressLocality: "Jamshedpur",
+        addressRegion: "Jharkhand",
         addressCountry: "IN",
       },
       areaServed: {
@@ -89,7 +97,7 @@ const structuredData = (milkPrice: number) => ({
         name: "Jamshedpur",
       },
       description:
-        "M'ma Organic Farm delivers fresh farm milk to Jamshedpur homes in glass bottles.",
+        "M'ma Organic Farm delivers fresh farm milk, paneer, and ghee to Jamshedpur homes with glass bottle delivery.",
     },
     {
       "@type": "Product",
@@ -99,14 +107,20 @@ const structuredData = (milkPrice: number) => ({
         "@type": "Brand",
         name: "M'ma Organic Farm",
       },
-      image: `${siteUrl}/hero-milk.png`,
+      image: `${siteUrl}/shop/milk.webp`,
       description:
         `Fresh farm milk for Jamshedpur homes, offered at ₹${milkPrice} per litre with glass bottle delivery.`,
       offers: {
         "@type": "Offer",
         price: String(milkPrice),
         priceCurrency: "INR",
-        priceSpecification: { "@type": "UnitPriceSpecification", price: String(milkPrice), priceCurrency: "INR", unitText: "litre" },
+        availability: "https://schema.org/InStock",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: String(milkPrice),
+          priceCurrency: "INR",
+          unitText: "litre",
+        },
         url: `${siteUrl}/shop/milk`,
         eligibleRegion: {
           "@type": "City",

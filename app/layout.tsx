@@ -22,7 +22,7 @@ const interfaceFont = localFont({
 const siteUrl = "https://mmaorganicfarm.vercel.app";
 const siteTitle = "M'ma Organic Farm | Fresh Farm Milk Delivery in Jamshedpur";
 const siteDescription =
-  "Order fresh farm milk in Jamshedpur from M'ma Organic Farm. glass bottle delivery, 20 years operating, 500+ families served, and 1,000 L+ daily production.";
+  "Order fresh farm milk in Jamshedpur from M'ma Organic Farm. Glass bottle delivery backed by 20 years, 500+ families served, and 1,000 L+ daily production.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

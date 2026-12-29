@@ -2,7 +2,11 @@ import { publicMetadata } from "@/lib/public-metadata";
 import type { Metadata } from "next";
 import { PublicInformationLayout } from "@/app/components/public-information-layout";
 
-export const metadata: Metadata = publicMetadata("/shipping", "Delivery Policy", "Delivery area, scheduling, and fulfilment information for M'ma Organic Farm.");
+export const metadata: Metadata = publicMetadata(
+  "/shipping",
+  "Home Delivery Areas & Schedule in Jamshedpur",
+  "Learn where M'ma Organic Farm delivers in Jamshedpur, when scheduled plans start, how monthly calendars work, and how delivery updates are shared.",
+);
 
 export default function ShippingPage() {
   return (

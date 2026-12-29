@@ -29,6 +29,9 @@ export default async function ShopLayout({
             <a href="/shipping">Delivery</a>
             <a href="/pricing">Pricing</a>
             <a href="/contact">Contact us</a>
+            <a href="/terms">Terms</a>
+            <a href="/privacy">Privacy</a>
+            <a href="/cancellation-refunds">Cancellations &amp; refunds</a>
           </nav>
         </footer>
       </ShopPricingProvider>

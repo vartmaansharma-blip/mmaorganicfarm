@@ -3,7 +3,11 @@ import { publicMetadata } from "@/lib/public-metadata";
 import type { Metadata } from "next";
 import { PublicInformationLayout } from "@/app/components/public-information-layout";
 
-export const metadata: Metadata = publicMetadata("/contact", "Contact", "Contact M'ma Organic Farm for fresh farm delivery in Jamshedpur.");
+export const metadata: Metadata = publicMetadata(
+  "/contact",
+  "Contact Us for Delivery in Jamshedpur",
+  "Call or message M'ma Organic Farm on WhatsApp for fresh milk, paneer, and ghee delivery questions or order support across Jamshedpur, Jharkhand.",
+);
 
 export default function ContactPage() {
   return (

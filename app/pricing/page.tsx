@@ -6,7 +6,11 @@ import type { Metadata } from "next";
 import { PublicInformationLayout } from "@/app/components/public-information-layout";
 import { FARM_PRODUCTS } from "@/lib/farm-products";
 
-export const metadata: Metadata = publicMetadata("/pricing", "Product Pricing", "Current M'ma Organic Farm product prices for Jamshedpur customers.");
+export const metadata: Metadata = publicMetadata(
+  "/pricing",
+  "Milk, Paneer & Ghee Prices in Jamshedpur",
+  "See current M'ma Organic Farm prices for fresh milk, paneer, ghee, glass bottles, and home delivery in Jamshedpur. Review every charge before checkout.",
+);
 
 export default async function PricingPage() {
   const { prices } = await readProductCatalogue();

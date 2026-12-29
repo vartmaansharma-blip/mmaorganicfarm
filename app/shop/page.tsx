@@ -10,14 +10,46 @@ import Link from "next/link";
 import { SHOP_PRODUCTS } from "@/lib/shop-products";
 import { ShopHero } from "./shop-hero";
 import styles from "./shop.module.css";
-export const metadata: Metadata = publicMetadata("/shop", "Farm Shop", "Discover M’ma milk, paneer and ghee. Choose a single delivery or build your delivery routine.");
+const siteUrl = "https://mmaorganicfarm.vercel.app";
+
+export const metadata: Metadata = publicMetadata(
+  "/shop",
+  "Shop Milk, Paneer & Ghee in Jamshedpur",
+  "Order fresh farm milk, 500 g paneer, and 500 g ghee in Jamshedpur from M'ma Organic Farm. Choose a one-time delivery or build a monthly schedule.",
+);
 export default async function ShopPage() {
   const client = await createClient();
   const [{ prices }, { data: { user } }] = await Promise.all([readProductCatalogue(), client.auth.getUser()]);
   const date = nextDeliveryDateInIndia();
   const master = user ? await client.rpc("read_master_delivery_schedule", { p_from: date, p_through: date }) : null;
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+          { "@type": "ListItem", position: 2, name: "Shop", item: `${siteUrl}/shop` },
+        ],
+      },
+      {
+        "@type": "ItemList",
+        name: "M'ma Organic Farm Shop",
+        itemListElement: SHOP_PRODUCTS.map((p, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          url: `${siteUrl}/shop/${p.id}`,
+          name: p.name,
+        })),
+      },
+    ],
+  };
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <ShopHero />
       <section className={styles.catalogue} aria-labelledby="counter-title">
         <div className={styles.sectionHeading}>
