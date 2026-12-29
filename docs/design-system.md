@@ -6,7 +6,7 @@ M’ma combines farm warmth with digital precision. Fraunces supports editorial 
 
 ## One color contract
 
-`app/globals.css` is the canonical source. The approved colors remain unchanged: farm green, sage, milk ivory, olive charcoal and honey gold. Dark is the first-visit default, even when the OS prefers light. An explicit stored light selection applies before hydration and persists between pages. Keep the existing `mama-theme` key for compatibility; it is not public brand copy.
+`app/globals.css` is the canonical source. The approved colors remain unchanged: farm green, sage, milk ivory, olive charcoal and honey gold. Light is the first-visit default. An explicit stored dark selection applies before hydration and persists between pages. Keep the existing `mama-theme` key for compatibility; it is not public brand copy.
 
 - `--color-background`, `--color-surface`, `--color-surface-raised`, `--color-surface-hover`: page, quiet section, product panel and hover.
 - `--color-text-primary`, `--color-text-secondary`, `--color-border`: readable hierarchy and dividers. Input boundaries use the stronger `--color-input-border`.

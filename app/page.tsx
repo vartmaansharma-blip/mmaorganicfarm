@@ -13,17 +13,14 @@ const whatsappContact = farmWhatsApp("Hello M'ma Organic Farm, I have a question
 
 const trust = [
   {
-    number: "01",
     title: "20 years operating",
     copy: "Two decades of producing and delivering dairy for local families.",
   },
   {
-    number: "02",
     title: "500+ families served",
     copy: "A daily routine already trusted in hundreds of Jamshedpur homes.",
   },
   {
-    number: "03",
     title: "1,000+ L every day",
     copy: "Real daily production behind every scheduled milk delivery.",
   },
@@ -153,8 +150,7 @@ export default async function Home() {
         <div id="site-content" className={landingStyles.content} tabIndex={-1}>
         <section className="confidence-strip" aria-label="Why families choose M'ma Organic Farm">
           {trust.map((item) => (
-            <article key={item.number}>
-              <span>{item.number}</span>
+            <article key={item.title}>
               <h2>{item.title}</h2>
               <p>{item.copy}</p>
             </article>
@@ -285,15 +281,11 @@ export default async function Home() {
           <div className="farm-gallery">
             <figure className="farm-card farm-card-large">
               <Image src="/farm/cowshed.webp" alt="Cows resting in the farm cowshed" width={1040} height={780} sizes="(max-width: 720px) calc(100vw - 40px), 60vw" />
-              <figcaption>
-                <span>01</span>Comfort and daily care
-              </figcaption>
+              <figcaption>Comfort and daily care</figcaption>
             </figure>
             <figure className="farm-card">
               <Image src="/farm/milking-station.webp" alt="Visitors viewing the farm milking station" width={1032} height={774} sizes="(max-width: 720px) calc(100vw - 40px), 40vw" />
-              <figcaption>
-                <span>02</span>The farm in view
-              </figcaption>
+              <figcaption>The farm in view</figcaption>
             </figure>
           </div>
         </section>

@@ -732,7 +732,10 @@ h1 {
 }
 
 .confidence-strip article {
-  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 156px;
   padding: 30px clamp(20px, 3vw, 44px);
   background: var(--color-glass);
 }
